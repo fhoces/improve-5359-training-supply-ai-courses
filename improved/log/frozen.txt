@@ -1,0 +1,71 @@
+Frozen note, study 5359, "Training Supply for the Green and AI Transitions" (OECD, 2024, Getting Skills Right)
+Clock (command date, pasted as printed): Mon Dec 28 20:49:00 PST 2026
+
+MAIN NUMBER
+0.6 percent of US training opportunities have AI content (189 courses). Chapter 4, "Characteristics of AI-related training
+provision", printed page 67. The population, 32 307 training opportunities in the United States as of November 2023, is in
+Chapter 2, "Characteristics of current training supply", printed page 21.
+Which number carries the level: the share, 0.6 percent. The count 189 and the population 32 307 are side numbers: a miss on
+them while the share matches keeps the level and is reported as a miss.
+
+MATCH RULE (in full)
+Within 4 percent in levels and the same direction; AND, because the number has one digit, it must round to the printed digits
+(0.6). Both conditions hold together. Band for the share: 0.576 to 0.624 percent (4 percent of 0.6), and it must round to 0.6.
+Side numbers: 189 within 4 percent (181.44 to 196.56); 32 307 within 4 percent (31 015 to 33 599).
+Diagnostic only, carries nothing: the United States column of Annex B, Table A B.2 (keyword hits by keyword, sum 240).
+
+INPUTS
+1. The US course registry: Credential Engine's Credential Registry, community ce_registry, public API without key or sign-in
+   (https://credentialengineregistry.org/ce-registry/). The report's data were "exported by Credential Engine in November 2023"
+   (page 20). No public copy of that export exists. Stand-in: the registry as of today (28 December 2026), with the state of
+   November 2023 rebuilt from the registry's own public record history:
+   a. records now in force: search?@type=ceterms:LearningOpportunityProfile, all pages;
+   b. records deleted since: envelopes?include_deleted=only, all pages, kept when their type is ceterms:LearningOpportunityProfile;
+   c. for each record in the population that changed after the cutoff: the revision in force at the cutoff
+      (envelopes/<id>/revisions/<n>; checked on one record that revision n returns the state after its event).
+   This is a later release used as a stand-in, rebuilt to the report's date. Records that were purged from the registry
+   (not just marked deleted) cannot be recovered. Release: live registry, fetched 28 and 29 December 2026.
+2. The AI keyword list: Annex B, Table A B.2 of the report, read at run time from the report's text file (283 rows). The report's
+   text (page 21) says 285 keywords plus 3 added (Bard, BERT, ChatGPT); the table has 283 rows. The table is used as printed.
+
+CHOICES THE REPORT LEAVES OPEN (each a named switch in code/settings.py)
+POPULATION_TYPE = ceterms:LearningOpportunityProfile. Page 20: "only information about learning opportunities is used"; the
+   registry's CTDL type for a learning opportunity. Courses (ceterms:Course) and programmes (ceterms:LearningProgram) are out.
+CUTOFF = 2023-11-30T23:59:59Z. The report gives only "November 2023"; the end of the month is chosen. A record is in the
+   population when created_at <= CUTOFF and (deleted_at is empty or deleted_at > CUTOFF). Diagnostic: 2023-11-01T00:00:00Z.
+TEXT_AT = "revision": title and description as they stood at CUTOFF (last revision dated on or before CUTOFF). Diagnostic:
+   "current" (today's text).
+FIELDS = ceterms:name (title) and ceterms:description (description), page 20, Table 2.1 (title and description are the fields
+   recorded for the US). All language values of a field are joined with a space; title and description joined with a space;
+   a missing description is an empty string.
+CLEAN = lowercase, then delete every character whose Unicode category starts with P (punctuation), then collapse runs of
+   white space to one space and strip. Page 20: "conversion of all text to lowercase and the removal of punctuation". The
+   collapse of white space is our choice (descriptions contain line breaks). Keywords are cleaned the same way; the marker *
+   on Bard, BERT and ChatGPT is a note mark of the table and is dropped by the same cleaning.
+MATCH = "substring": a record is AI-related when at least one cleaned keyword occurs as a substring of the cleaned title plus
+   description. Page 21 implies substring search: "wind" matched "window" until a space was required after it. Diagnostic:
+   "word" (the keyword must start and end at a word edge).
+DROP_KEYWORDS = Bee Colony (page 21: removed from the final data after the validation step). No other keyword is dropped.
+DUPLICATES = kept (page 20: "No attempts were made to eliminate such duplicates"). Unit: one registry record.
+LIFECYCLE = no filter (the report names none).
+SHARE = AI-related records / population records x 100.
+
+TESTS THAT MUST FAIL (planted errors; each must move the main number or make a check fail)
+- wrong filter: population of all records now in force, with no date rule (ignores CUTOFF and deleted records);
+- wrong type: ceterms:Course in place of ceterms:LearningOpportunityProfile;
+- wrong field: title only;
+- wrong cleaning: no lowercase (case-sensitive match).
+Unit tests on small hand-made records: cleaning, substring vs word match, the date rule, revision choice.
+
+WHAT I HAD SEEN BEFORE THIS NOTE
+Counts of records now in force by type: learning opportunity profiles 22 726, courses 48 659, learning programs 20 317;
+learning opportunity profiles last updated by 30 November 2023: 5 418 (the search's date filter is on the last update, not on
+creation); deleted envelopes of all types: 23 095. One record and four of its revisions (a course in Minnesota). The printed
+Table A B.2 (parsed, 283 rows; US column sum 240). No count of AI records, and no population count by creation date.
+
+ADDED LINE (Mon Dec 28 21:01:46 PST 2026), before any count of AI records was run:
+The registry does not serve the revisions of deleted records (answer 404, seen on one record of the population created in
+June 2023 and deleted in January 2025). Rule added: when the revision in force at CUTOFF answers 404, the record keeps the
+content stored with it (its last state). Such records are counted and reported in out/main.txt. Any other failure stops the run.
+Seen at this point, beyond the list above: the population at CUTOFF by the frozen rule is 10 984 records (10 932 in force today,
+52 deleted since); records created by CUTOFF and in force today: courses 7 542, learning programs 75 (log/diag-population.txt).

@@ -1,0 +1,6 @@
+keywords used	282
+population	10984
+ai_records	162
+share_percent	1.4749
+records with text from the revision in force at the cutoff	5514
+records whose revision the registry does not serve (last stored text used)	52

@@ -1,0 +1,4 @@
+deleted records: deleted_at from 2017-12-01T18:42:22Z to 2025-03-26T19:21:51Z
+ceterms:LearningOpportunityProfile	in force today 22726	created by 2023-11-30T23:59:59Z and in force today 10932
+ceterms:Course	in force today 48659	created by 2023-11-30T23:59:59Z and in force today 7542
+ceterms:LearningProgram	in force today 20317	created by 2023-11-30T23:59:59Z and in force today 75

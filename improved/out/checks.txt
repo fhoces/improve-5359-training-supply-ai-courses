@@ -1,0 +1,4 @@
+share of AI-related records, percent (main)	ours 1.4749	printed 0.6	failed
+AI-related records (side)	ours 162	printed 189	failed
+population of records (side)	ours 10984	printed 32307	failed
+keyword hits summed over keywords (diagnostic, carries nothing)	ours 190	printed 240	diagnostic

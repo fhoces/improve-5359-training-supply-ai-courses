@@ -1,0 +1,12 @@
+switch	value	place in the report
+POPULATION_TYPE	ceterms:LearningOpportunityProfile	page 20, only learning opportunities are used
+CUTOFF	2023-11-30T23:59:59Z	page 20, exported in November 2023 (day not printed)
+TEXT_AT	revision	page 20, export date; our rebuild from the registry's record history
+FIELDS	['ceterms:name', 'ceterms:description']	page 20, Table 2.1, title and description
+LOWERCASE	True	page 20, conversion to lowercase
+COLLAPSE_SPACE	True	not printed; our choice
+MATCH	substring	page 21, the wind/window passage implies substring search
+DROP_KEYWORDS	['Bee Colony']	page 21, bee colony removed
+DUPLICATES	kept	page 20
+LIFECYCLE	no filter	not printed
+REVISION_NOT_SERVED	last stored text of the record	not printed; the registry does not serve old versions of deleted records (frozen note, added line)

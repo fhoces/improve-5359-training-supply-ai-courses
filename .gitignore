@@ -1,0 +1,7 @@
+__pycache__/
+*.pdf
+*.zip
+improved/inputs/active/
+improved/inputs/deleted/
+improved/inputs/revisions/
+improved/out/keywords-us.tsv
