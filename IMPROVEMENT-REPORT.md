@@ -5,8 +5,8 @@
 | Study | Training Supply for the Green and AI Transitions: Equipping Workers with the Right Skills (Getting Skills Right) |
 | Authors | OECD, 2024 |
 | Version used | The report as published, https://doi.org/10.1787/7600d16d-en |
-| Census score before | 3 of 7: method described in detail; no code or data published |
-| Census score after | 5 of 7: the chain runs from public files and the main number misses; mark "registry of a later date, rebuilt to November 2023 from its public record history" |
+| Census score before | 2 of 6: method described in detail; no code or data published |
+| Census score after | 4 of 6: the chain runs from public files and the main number misses; mark "registry of a later date, rebuilt to November 2023 from its public record history" |
 | Date | 28 and 29 December 2026 |
 | Done by | Claude Opus, under the census project's improvement protocol |
 | Cost | 5.79 dollars at API list prices: 3.14 for the searches, the code and its checks and 2.65 for the second check and this repository |
