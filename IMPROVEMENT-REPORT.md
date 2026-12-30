@@ -65,3 +65,7 @@ Python 3.11 or later, standard library only. From the folder `improved/`:
 - `improved/out/`: `main.txt`, `checks.txt`, `choices.tsv`, `diagnostics.txt`. `keywords-us.tsv` is written when the count runs; it repeats the printed counts by keyword, so it is not included.
 - `improved/log/`: `frozen.txt` (the choices written before any count) and `diag-population.txt`.
 - `improved/inputs/SOURCES.tsv`: the list of downloaded files with addresses and checksums (the files themselves are not included).
+
+## Note of 29 December 2026: the 10 percent match rule
+
+On 29 December 2026 the project lead changed the census project's match rule: a re-run number matches when it is within 10 percent of the printed number and in the same direction. The condition that it also round to the printed digits was dropped, and a printed bound is compared as the printed number. The rules for a match stated in this file are those in force when it was written (within 4 percent, and in some cases rounding to the printed digits). Under the new rule the level of this study, 4 of 6, does not change.
